@@ -1,0 +1,64 @@
+# AZURE BASTION LAB – SECURE VM ACCESS WITHOUT PUBLIC IPs
+
+### Overview
+This lab demonstrates how to securely administer Azure virtual machines using Azure Bastion, eliminating the need for public IP addresses on VMs. The goal was to replace direct SSH access over the internet with a private, browser-based access model that aligns with enterprise security best practices.
+
+This lab is part of the Azure Pre-Capstone Foundations series and focuses on reducing attack surface while maintaining operational access.
+
+### Objectives
+
+Deploy Azure Bastion in an existing virtual network
+
+Remove public IP access from a Linux virtual machine
+
+Validate secure SSH access using Azure Bastion
+
+Confirm that direct internet-based SSH access is blocked
+
+### Environment
+
+Azure Subscription: Main
+
+Resource Group: rg-vm-security-labs
+
+Region: East US
+
+Virtual Network: vm-web-01-vnet
+
+Virtual Machine: vm-web-01 (Linux)
+
+Bastion Host: web01-bastion
+
+### Architecture Summary
+Prior to this lab, the virtual machine was accessed using a public IP address over SSH. After deploying Azure Bastion, administrative access is provided through the Azure Portal using Bastion, and the virtual machine no longer has a public IP address.
+
+All SSH traffic now flows through Azure’s internal backbone network, improving security and auditability.
+
+### Lab Steps Summary
+
+### Step 1: Remove VM Public IP
+Detached the public IP address from the virtual machine’s network interface. Verified that the VM retained only a private IP address.
+
+### Step 2: Prepare Network for Bastion
+Created a dedicated subnet named AzureBastionSubnet within the virtual network with a /26 address range, as required by Azure Bastion.
+
+### Step 3: Deploy Azure Bastion
+Deployed an Azure Bastion host in the same region and virtual network as the VM. Created a new, dedicated public IP address for Bastion.
+
+### Step 4: Validate Bastion Connectivity
+Connected to the virtual machine using SSH through Azure Bastion in the Azure Portal. Verified that access was successful only when the VM was running.
+
+### Security Benefits
+
+Eliminates exposed SSH ports on the internet
+
+Removes public IPs from virtual machines
+
+Centralizes administrative access through Azure
+
+Improves auditability and aligns with zero-trust principles
+
+### Lessons Learned
+This lab reinforced the importance of designing for secure access rather than relying on perimeter exposure. Azure Bastion provides a clean and enterprise-ready solution for managing virtual machines without increasing attack surface.
+
+Operational troubleshooting, such as verifying VM power state and understanding browser behavior, is a critical part of real-world cloud administration.
